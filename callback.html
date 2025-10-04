@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>OAuth Callback</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+  pre { padding: .75rem; border: 1px solid #ddd; border-radius: 8px; }
+</style>
+<h1>Callback OK</h1>
+<p>Copy the <code>code</code> below and use it to exchange tokens.</p>
+<pre id="out">Waiting…</pre>
+<script>
+  const p = new URLSearchParams(location.search);
+  const msg =
+    'code=' + (p.get('code') || '(missing)') + '\n' +
+    'state=' + (p.get('state') || '(missing)');
+  document.getElementById('out').textContent = msg;
+</script>
